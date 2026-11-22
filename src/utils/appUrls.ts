@@ -1,4 +1,4 @@
-import { NEW_PROJECT_IDEA_PARAM } from 'src/utils/constants';
+import { DEFAULT_LANGUAGE, LANGUAGE_PARAM, LANGUAGES, NEW_PROJECT_IDEA_PARAM } from 'src/utils/constants';
 
 // Where the biveit web app lives (log in, the projects, pricing and the policy pages are all there) and its
 // API. Set per environment in .env (see .env.example); PUBLIC_ means Astro bakes them into the page.
@@ -23,6 +23,19 @@ function buildLoginWithIdeaUrl(idea: string) {
   return `${APP_URL}/login?${new URLSearchParams({ next: projectsPath })}`;
 }
 
+// [Pure-ish] `url` (a link into the app) with the page's language added, so the app opens in it. Not on English
+// pages: English at `/` is just the default, not a choice, and shouldn't override a language picked in the app
+// earlier. The page's language is read off <html lang> (layouts/Base.astro), so any page or island can use this.
+function withPageLanguage(url: string) {
+  const pageLanguage = LANGUAGES.find(language => language.htmlLang === document.documentElement.lang)?.code;
+  if (!pageLanguage || pageLanguage === DEFAULT_LANGUAGE) {
+    return url;
+  }
+  const target = new URL(url, window.location.href);
+  target.searchParams.set(LANGUAGE_PARAM, pageLanguage);
+  return target.href;
+}
+
 export {
   APP_URL,
   APP_START_URL,
@@ -32,4 +45,5 @@ export {
   APP_COOKIE_POLICY_URL,
   API_ME_URL,
   buildLoginWithIdeaUrl,
+  withPageLanguage,
 };

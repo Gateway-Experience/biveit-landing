@@ -1,4 +1,4 @@
-// The landing site's constants. PRICING and NEW_PROJECT_IDEA_PARAM also exist in the app (biveit-frontend
+// The landing site's constants. PRICING, NEW_PROJECT_IDEA_PARAM and LANGUAGE_PARAM also exist in the app (biveit-frontend
 // src/utils/constants.ts): keep them in step by hand. PRICING is what the FAQ quotes.
 
 const APP_NAME = 'Biveit';
@@ -38,6 +38,10 @@ const PRICING = {
 // Must match NEW_PROJECT_IDEA_PARAM in the app.
 const NEW_PROJECT_IDEA_PARAM = 'idea';
 
+// The query param that opens the app in a given language (?lng=vi), so a visitor reading a non-English page stays in
+// that language in the app (which then remembers it). Must match LANGUAGE_PARAM in the app.
+const LANGUAGE_PARAM = 'lng';
+
 // Example site ideas, as i18n keys: typed out as a hint in the hero's prompt box.
 const EXAMPLE_IDEA_KEYS = ['auth_showcase_prompt_1', 'auth_showcase_prompt_2', 'auth_showcase_prompt_3', 'auth_showcase_prompt_4'];
 
@@ -51,6 +55,7 @@ export {
   DEFAULT_LANGUAGE,
   PRICING,
   NEW_PROJECT_IDEA_PARAM,
+  LANGUAGE_PARAM,
   EXAMPLE_IDEA_KEYS,
   SIGNED_IN_COOKIE,
 };
