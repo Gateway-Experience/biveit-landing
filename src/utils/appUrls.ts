@@ -1,6 +1,6 @@
 import { DEFAULT_LANGUAGE, LANGUAGE_PARAM, LANGUAGES, NEW_PROJECT_IDEA_PARAM } from 'src/utils/constants';
 
-// Where the biveit web app lives (log in, the projects, pricing and the policy pages are all there) and its
+// Where the biveit web app lives (log in, the projects, the full pricing page and the policy pages are all there) and its
 // API. Set per environment in .env (see .env.example); PUBLIC_ means Astro bakes them into the page.
 const APP_URL = import.meta.env.PUBLIC_APP_URL ?? '';
 const API_BASE_URL = import.meta.env.PUBLIC_API_BASE_URL ?? '';
@@ -12,6 +12,8 @@ const APP_PRICING_URL = `${APP_URL}/pricing`;
 const APP_TERMS_URL = `${APP_URL}/terms-of-service`;
 const APP_PRIVACY_URL = `${APP_URL}/privacy-policy`;
 const APP_COOKIE_POLICY_URL = `${APP_URL}/cookie-policy`;
+// The app's Contact us form, open to visitors too.
+const APP_CONTACT_URL = `${APP_URL}/contact`;
 // The app's "who am I": 200 with the user when signed in, 401 otherwise. Used to send signed-in users
 // straight into the app (layouts/Base.astro).
 const API_ME_URL = `${API_BASE_URL}/me`;
@@ -43,6 +45,7 @@ export {
   APP_TERMS_URL,
   APP_PRIVACY_URL,
   APP_COOKIE_POLICY_URL,
+  APP_CONTACT_URL,
   API_ME_URL,
   buildLoginWithIdeaUrl,
   withPageLanguage,

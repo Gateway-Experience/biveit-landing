@@ -3,10 +3,11 @@ import { Image } from 'astro:assets'
 import logo from 'src/assets/brand/biveit-logo.png'
 import { LANDING_WIDTH_CLASS } from 'src/components/pages/landing/landingData'
 import { translate } from 'src/i18n/i18n'
-import { APP_COOKIE_POLICY_URL, APP_PRICING_URL, APP_PRIVACY_URL, APP_TERMS_URL } from 'src/utils/appUrls'
+import { APP_CONTACT_URL, APP_COOKIE_POLICY_URL, APP_PRIVACY_URL, APP_TERMS_URL } from 'src/utils/appUrls'
 import { APP_NAME, type LanguageCode } from 'src/utils/constants'
 
-// The landing page's footer (the app's PublicLayout has a matching one). Pricing and the policies live in the app.
+// The landing page's footer (the app's PublicLayout has a matching one). The policies and Contact us live in the app; pricing is
+// in the header (the page's own pricing section).
 interface Props {
   lang: LanguageCode
 }
@@ -20,11 +21,11 @@ const { lang } = Astro.props
       <Image src={logo} height={48} format="webp" quality={90} alt="" class="h-6 w-auto" />
       {translate(lang, 'landing_footer_rights', { year: new Date().getFullYear(), appName: APP_NAME })}
     </div>
-    <nav class="flex items-center gap-4">
-      <a href={APP_PRICING_URL} class="hover:text-foreground">{translate(lang, 'pricing_nav')}</a>
+    <nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
       <a href={APP_TERMS_URL} class="hover:text-foreground">{translate(lang, 'terms_title')}</a>
       <a href={APP_PRIVACY_URL} class="hover:text-foreground">{translate(lang, 'landing_footer_privacy')}</a>
       <a href={APP_COOKIE_POLICY_URL} class="hover:text-foreground">{translate(lang, 'cookie_policy_title')}</a>
+      <a href={APP_CONTACT_URL} class="hover:text-foreground">{translate(lang, 'landing_footer_contact')}</a>
     </nav>
   </div>
 </footer>

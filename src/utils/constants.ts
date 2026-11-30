@@ -1,5 +1,5 @@
 // The landing site's constants. PRICING, NEW_PROJECT_IDEA_PARAM and LANGUAGE_PARAM also exist in the app (biveit-frontend
-// src/utils/constants.ts): keep them in step by hand. PRICING is what the FAQ quotes.
+// src/utils/constants.ts): keep them in step by hand. PRICING is what the pricing cards and the FAQ quote.
 
 const APP_NAME = 'Biveit';
 
@@ -30,6 +30,12 @@ const PRICING = {
   oneTimePrice: 19,
   monthlyPrice: 19,
   yearlyPrice: 159,
+  // The subscriptions' prices outside the sale, shown crossed out next to the ones above (display only: the app charges
+  // the prices above). null = that plan isn't on sale. salePercentOff: what the sale tag says ("30% off"); null = none.
+  monthlyRegularPrice: 29 as number | null,
+  yearlyRegularPrice: 229 as number | null,
+  salePercentOff: 30 as number | null,
+  domainFromPrice: 10,
   yearlyFreeDomainMaxPrice: 20,
 };
 
@@ -49,7 +55,16 @@ const EXAMPLE_IDEA_KEYS = ['auth_showcase_prompt_1', 'auth_showcase_prompt_2', '
 // biveit.com domain). Seeing it, the page sends the visitor on to the app before drawing anything (layouts/Base.astro).
 const SIGNED_IN_COOKIE = 'biveit_signed_in';
 
+// First visits get a language by where the visitor seems to be (we're based in Vietnam): one whose device is set to a
+// Vietnam time zone is sent from the English page at `/` on to the Vietnamese one (layouts/Base.astro). A language
+// picked from the header's menu is kept under LANGUAGE_CHOICE_STORAGE_KEY and always wins over that guess. Same rule
+// as the app's (biveit-frontend utils/common isLikelyInVietnam).
+const VIETNAM_TIME_ZONES = ['Asia/Ho_Chi_Minh', 'Asia/Saigon'];
+const LANGUAGE_CHOICE_STORAGE_KEY = 'biveit:landing-language';
+
 export {
+  LANGUAGE_CHOICE_STORAGE_KEY,
+  VIETNAM_TIME_ZONES,
   APP_NAME,
   LANGUAGES,
   DEFAULT_LANGUAGE,

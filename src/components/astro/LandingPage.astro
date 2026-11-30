@@ -6,7 +6,7 @@ import {
   DotGridBackdrop, LandingBusinessOrbit, LandingHeroPrompt, LandingHowItWorks, LandingShowcase,
 } from 'src/components/pages/landing/islands'
 import {
-  HeroHorizon, HeroWaves, LandingCompareSection, LandingDealSection, LandingFaqSection, LandingHeroIntro, LandingHeroPerks, LandingHeroPledges,
+  HeroHorizon, HeroWaves, LandingCompareSection, LandingDealSection, LandingFaqSection, LandingPricingSection, LandingHeroIntro, LandingHeroPerks, LandingHeroPledges,
   LandingHowItWorksHeading,
 } from 'src/components/pages/landing/LandingSections'
 import { LANDING_WIDTH_CLASS, SECTION_PAD_BOTTOM_CLASS } from 'src/components/pages/landing/landingData'
@@ -63,6 +63,7 @@ const { lang } = Astro.props
 
       <LandingDealSection lang={lang} />
       <LandingCompareSection lang={lang} />
+      <LandingPricingSection lang={lang} />
       <LandingFaqSection lang={lang} />
 
       <section data-section="businesses" class:list={[LANDING_WIDTH_CLASS, SECTION_PAD_BOTTOM_CLASS, 'overflow-x-clip']}>

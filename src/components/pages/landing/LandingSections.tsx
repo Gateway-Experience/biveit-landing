@@ -1,15 +1,17 @@
 import { useTranslation } from 'react-i18next';
-import { CheckIcon, ChevronDownIcon, CoffeeIcon, XIcon } from 'lucide-react';
+import { ArrowRightIcon, CheckIcon, ChevronDownIcon, CoffeeIcon, GlobeIcon, XIcon } from 'lucide-react';
 import { cn } from 'cn';
 
+import PriceTagBadge from 'src/components/common/PriceTagBadge';
 import Reveal from 'src/components/common/Reveal';
 import {
   COMPARE_ROWS, FAQS, HERO_PERK_KEYS, HERO_PLEDGES, HERO_QUALITIES, LANDING_WIDTH_CLASS, OUR_TASKS,
   SECTION_PAD_BOTTOM_CLASS, STAGGER_MS, YOUR_TASK_KEYS,
 } from 'src/components/pages/landing/landingData';
-import { getPriceLabels } from 'src/services/pricing';
+import { getPriceLabels, PLANS } from 'src/services/pricing';
 import { withLanguage } from 'src/i18n/i18n';
-import { APP_NAME } from 'src/utils/constants';
+import { APP_PRICING_URL } from 'src/utils/appUrls';
+import { APP_NAME, PRICING } from 'src/utils/constants';
 
 // The landing page's sections that need no JavaScript: Astro renders them to plain HTML at build time and
 // sends none of this code to the browser. (They started as the app's Landing.tsx.) The hero is split around its
@@ -89,14 +91,14 @@ function HeroIntro() {
           <span className='size-1.5 rounded-full bg-brand-light' />
           {t('landing_hero_eyebrow')}
         </span>
-        <span className='mt-18 block text-[clamp(2.25rem,10vw,3rem)] leading-[1.08] text-brand-ink-foreground sm:mt-[67px] font-semibold tracking-[-0.03em] break-words hyphens-auto sm:text-6xl lg:text-[4rem]'>
+        <span className='mt-18 block text-[clamp(1.5rem,calc((100vw-2rem)/var(--hero-title-ems)),3rem)] leading-[1.08] text-brand-ink-foreground sm:mt-[67px] font-semibold tracking-[-0.03em] break-words hyphens-auto sm:text-6xl lg:text-[4rem]'>
           <span className='block'>{t('landing_hero_title_lead')}</span>
-          {/* "We build." on a tilted block of lime, like a marker swipe over the whole phrase. Dark words on it, against
+          {/* "We build." on a straight block of lime, like a highlighter over the whole phrase. Dark words on it, against
               the night sky. The block goes behind every line of the headline (no stacking context of its own), so
               the line above's descenders stay on top of it, but in front of the hero's backdrop (-z-10), whose
               haze would dull it. */}
           <span className='block'>
-            <span className='relative inline-block text-brand-ink before:absolute before:-inset-x-[0.14em] before:-top-[0.02em] before:-bottom-[0.06em] before:-z-[5] before:-rotate-[2.5deg] before:bg-brand-light'>
+            <span className='relative inline-block text-brand-ink before:absolute before:-inset-x-[0.14em] before:-top-[0.02em] before:-bottom-[0.06em] before:-z-[5] before:bg-brand-light'>
               {t('landing_hero_title_build')}
             </span>
           </span>
@@ -229,6 +231,93 @@ function CompareSection() {
   );
 }
 
+// The three ways to pay side by side, the same cards as the app's /pricing page (biveit-frontend Pricing.tsx) in the
+// landing page's own card look, and a link to that page for the rest (its pricing FAQ: paying, domains...). No
+// start button of its own: the header's is always in view. All amounts come from PRICING (utils/constants), so changing a
+// price never means touching this.
+function PricingSection() {
+  const { t, i18n } = useTranslation();
+  const prices = getPriceLabels(i18n.language);
+
+  return (
+    <section id='pricing' data-section='pricing' className={cn(LANDING_WIDTH_CLASS, SECTION_PAD_BOTTOM_CLASS, 'scroll-mt-16')}>
+      <SectionHeading eyebrow={t('landing_pricing_eyebrow')} title={t('landing_pricing_title')} subtitle={t('landing_pricing_subtitle')} />
+      {/* The cards share one grid's rows (subgrid): name, tagline, price, note, benefits and domain each line up
+          across the cards, however much text one of them wraps onto. No row gap: the spacing is each part's own
+          margin, so the rows a card leaves empty (no note, no domain) stay flush. */}
+      <div className='mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-x-4 md:grid-cols-3'>
+        {PLANS.map((plan, index) => (
+          <Reveal
+            key={plan.id}
+            delayMs={index * STAGGER_MS}
+            data-plan={plan.id}
+            className={cn(
+              'relative row-span-6 grid grid-rows-subgrid overflow-hidden rounded-3xl border bg-card p-6 shadow-xs max-md:mb-4',
+              // Best value glows lime (the brand's highlight) rather than lavender, which reads as "selected".
+              plan.isBestValue && 'border-transparent shadow-[inset_0_0_0_2px_var(--brand-light),0_0_22px_3px_color-mix(in_oklab,var(--brand-light)_50%,transparent)]',
+            )}
+          >
+            {plan.isBestValue && (
+              <>
+                <span aria-hidden='true' className='pointer-events-none absolute -top-20 -right-16 size-56 rounded-full bg-brand-light/15 blur-3xl' />
+                <PriceTagBadge className='absolute top-5 right-5'>{t('landing_pricing_best_value')}</PriceTagBadge>
+              </>
+            )}
+            <h3 className='relative font-heading text-lg font-semibold'>{t(plan.nameKey)}</h3>
+            <p className='relative mt-1 text-sm text-muted-foreground'>{t(plan.taglineKey)}</p>
+            <div className='relative mt-5'>
+              {/* While on sale: the usual price crossed out, with the sale tag, on a line of its own above the price. The
+                  line is kept (empty) on a card that isn't on sale, so the prices still line up across the cards. */}
+              <div className='flex h-7 items-center gap-1.5 text-lg whitespace-nowrap'>
+                {plan.regularPriceParam && prices[plan.regularPriceParam] && (
+                  <>
+                    <s className='text-muted-foreground'>{prices[plan.regularPriceParam]}</s>
+                    {PRICING.salePercentOff && (
+                      <span className='rounded-full bg-brand-light px-1.5 py-0.5 text-[0.6875rem] leading-none font-bold text-brand-ink'>
+                        {t('landing_pricing_sale_percent_off', { percent: PRICING.salePercentOff })}
+                      </span>
+                    )}
+                  </>
+                )}
+              </div>
+              <div className='flex items-baseline gap-1.5'>
+                <span className='font-heading text-4xl font-bold tracking-[-0.03em]'>{prices[plan.priceParam]}</span>
+                <span className='text-sm text-muted-foreground'>{t(plan.periodKey)}</span>
+              </div>
+            </div>
+            {/* Rendered even when empty, as are the list and the domain: each card fills all six rows. */}
+            <p className='relative mt-1 text-sm font-medium text-ring'>{plan.noteKey && t(plan.noteKey, prices)}</p>
+            <ul className='relative mt-5 flex flex-col gap-3 text-sm'>
+              {plan.featureKeys.map(key => (
+                <li key={key} className='flex items-start gap-2.5'>
+                  <CheckIcon className='mt-0.5 size-4 shrink-0 text-ring' />
+                  {t(key, prices)}
+                </li>
+              ))}
+            </ul>
+            {plan.domainKey ? (
+              <p data-plan-domain className='relative mt-5 flex items-start gap-2.5 rounded-xl bg-muted px-3 py-2.5 text-sm text-muted-foreground'>
+                <GlobeIcon className='mt-0.5 size-4 shrink-0' />
+                {t(plan.domainKey, prices)}
+              </p>
+            ) : <div />}
+          </Reveal>
+        ))}
+      </div>
+      {/* Quieter than the start buttons (an outline, not the brand fill): it's for reading more, not the next step. */}
+      <Reveal className='mt-10 flex justify-center'>
+        <a
+          href={APP_PRICING_URL}
+          className='inline-flex h-11 items-center justify-center gap-2 rounded-lg border bg-card px-5 text-sm font-semibold whitespace-nowrap shadow-xs transition-colors hover:bg-muted'
+        >
+          {t('landing_pricing_full')}
+          <ArrowRightIcon className='size-4' />
+        </a>
+      </Reveal>
+    </section>
+  );
+}
+
 function FaqSection() {
   const { t, i18n } = useTranslation();
   const prices = getPriceLabels(i18n.language);
@@ -258,6 +347,7 @@ const LandingHeroPerks = withLanguage(HeroPerks);
 const LandingHowItWorksHeading = withLanguage(HowItWorksHeading);
 const LandingDealSection = withLanguage(DealSection);
 const LandingCompareSection = withLanguage(CompareSection);
+const LandingPricingSection = withLanguage(PricingSection);
 const LandingFaqSection = withLanguage(FaqSection);
 
 export {
@@ -270,5 +360,6 @@ export {
   LandingHowItWorksHeading,
   LandingDealSection,
   LandingCompareSection,
+  LandingPricingSection,
   LandingFaqSection,
 };

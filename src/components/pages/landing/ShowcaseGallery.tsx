@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import { ArrowUpRightIcon } from 'lucide-react';
-import { cn } from 'cn';
 
 import Reveal from 'src/components/common/Reveal';
 import { HeroHorizon, HeroWaves } from 'src/components/pages/landing/LandingSections';

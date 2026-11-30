@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "@fontsource-variable/commissioner";
+@import "@fontsource-variable/epilogue";
+@import "@fontsource-variable/manrope";
 
 /* The biveit theme: the same colour tokens and font as the app (vib3-frontend src/styles/index.css), plus the
    landing page's own animations and example-site colours. Light theme only. When the brand colours change,
@@ -43,13 +45,15 @@
   --color-brand-strong: var(--brand-strong);
   --color-site-cafe: var(--site-cafe);
   --color-site-cafe-soft: var(--site-cafe-soft);
-  /* One font for everything: Commissioner, a Myriad-like humanist sans, for headings and body alike (the
+  /* One font for everything: Commissioner (on Vietnamese pages Epilogue, with Manrope headings: see --brand-font), a Myriad-like humanist sans, for headings and body alike (the
      heading token stays so headings can move to their own font again with a one-line change). It covers
      Latin, Vietnamese and Cyrillic. Pick fonts that ship a Vietnamese subset, otherwise accented letters get
      patched in from a fallback font and look mismatched. Chinese, Japanese and Korean fall through to the
      system UI font, which looks native on each OS. */
-  --font-heading: 'Commissioner Variable', system-ui, sans-serif;
-  --font-sans: 'Commissioner Variable', system-ui, sans-serif;
+  /* They read --brand-heading-font and --brand-font (below): Commissioner for both, or on a Vietnamese page
+     Manrope for headings and Epilogue for the rest. */
+  --font-heading: var(--brand-heading-font);
+  --font-sans: var(--brand-font);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -211,4 +215,27 @@ html.js [data-reveal][data-revealed] {
     opacity: 1 !important;
     animation: none !important;
   }
+}
+
+/* The fonts everything's set in (the theme's --font-sans reads --brand-font, --font-heading reads
+   --brand-heading-font): Commissioner for both, except on a Vietnamese page (<html lang="vi">), which has Epilogue for
+   text and Manrope for headings and titles: their Vietnamese reads more naturally, with the accents sitting the way
+   people are used to. The browser only downloads those two when a Vietnamese page uses them. */
+:root {
+  --brand-font: 'Commissioner Variable', system-ui, sans-serif;
+  --brand-heading-font: var(--brand-font);
+}
+:root:lang(vi) {
+  --brand-font: 'Epilogue Variable', system-ui, sans-serif;
+  --brand-heading-font: 'Manrope Variable', system-ui, sans-serif;
+}
+
+/* On phones the hero's headline is sized so its longest line just fits across the screen: about this many of its
+   own letters' widths (em). Vietnamese runs longest ("Bạn làm chủ hoàn toàn."), so it
+   gets a smaller size; the other languages' lines are much shorter. */
+:root {
+  --hero-title-ems: 11;
+}
+:root:lang(vi) {
+  --hero-title-ems: 11.5;
 }

@@ -833,6 +833,214 @@ const STRINGS: Record<string, Record<string, string>> = {
     "ru": "Нужны ли технические навыки?",
     "ko": "기술 지식이 필요한가요?"
   },
+  "landing_pricing_eyebrow": {
+    "en": "Pricing",
+    "vi": "Bảng giá",
+    "zh": "价格",
+    "ja": "料金",
+    "ru": "Цены",
+    "ko": "요금"
+  },
+  "landing_pricing_title": {
+    "en": "Pick what suits you",
+    "vi": "Chọn cách phù hợp với bạn",
+    "zh": "选择适合你的方式",
+    "ja": "あなたに合うプランを",
+    "ru": "Выберите, что вам подходит",
+    "ko": "나에게 맞는 방식을 고르세요"
+  },
+  "landing_pricing_subtitle": {
+    "en": "Building your site by chatting with Biveit is free. When it's ready, take the code, or let us put it online for you.",
+    "vi": "Xây dựng website bằng cách trò chuyện với Biveit là miễn phí. Khi website đã sẵn sàng, bạn có thể nhận mã nguồn, hoặc để chúng tôi đưa nó lên mạng giúp bạn.",
+    "zh": "和 Biveit 聊天搭建网站是免费的。网站做好后，你可以拿走源代码，或者让我们帮你上线。",
+    "ja": "Biveit とチャットしてサイトを作るのは無料です。完成したら、コードを受け取るか、公開まで私たちにお任せください。",
+    "ru": "Создавать сайт в чате с Biveit бесплатно. Когда он готов, заберите код или доверьте запуск нам.",
+    "ko": "Biveit와 채팅하며 사이트를 만드는 건 무료예요. 완성되면 코드를 받아 가거나, 저희가 온라인에 올려 드릴게요."
+  },
+  "landing_pricing_sale_percent_off": {
+    "en": "{{percent}}% off",
+    "vi": "Giảm {{percent}}%",
+    "zh": "优惠 {{percent}}%",
+    "ja": "{{percent}}%オフ",
+    "ru": "Скидка {{percent}}%",
+    "ko": "{{percent}}% 할인"
+  },
+  "landing_pricing_best_value": {
+    "en": "Best value",
+    "vi": "Tiết kiệm nhất",
+    "zh": "最划算",
+    "ja": "いちばんお得",
+    "ru": "Выгоднее всего",
+    "ko": "최고 가성비"
+  },
+  "landing_pricing_period_once": {
+    "en": "once",
+    "vi": "một lần",
+    "zh": "一次性",
+    "ja": "1 回のみ",
+    "ru": "единоразово",
+    "ko": "1회"
+  },
+  "landing_pricing_period_month": {
+    "en": "/ month",
+    "vi": "/ tháng",
+    "zh": "/ 月",
+    "ja": "/ 月",
+    "ru": "/ мес.",
+    "ko": "/ 월"
+  },
+  "landing_pricing_period_year": {
+    "en": "/ year",
+    "vi": "/ năm",
+    "zh": "/ 年",
+    "ja": "/ 年",
+    "ru": "/ год",
+    "ko": "/ 년"
+  },
+  "landing_pricing_yearly_note": {
+    "en": "Just {{yearlyPerMonth}} a month, save {{yearlySaving}}",
+    "vi": "Chỉ {{yearlyPerMonth}} mỗi tháng, tiết kiệm {{yearlySaving}}",
+    "zh": "每月仅 {{yearlyPerMonth}}，省 {{yearlySaving}}",
+    "ja": "月あたり {{yearlyPerMonth}}、{{yearlySaving}} お得",
+    "ru": "Всего {{yearlyPerMonth}} в месяц, экономия {{yearlySaving}}",
+    "ko": "월 {{yearlyPerMonth}}꼴, {{yearlySaving}} 절약"
+  },
+  "landing_pricing_domain_extra": {
+    "en": "+ your chosen domain, from {{domainFromPrice}} a year",
+    "vi": "+ tên miền bạn chọn, từ {{domainFromPrice}}/năm",
+    "zh": "+ 你选择的域名，每年 {{domainFromPrice}} 起",
+    "ja": "+ お好きなドメイン代（年 {{domainFromPrice}} から）",
+    "ru": "+ выбранный домен, от {{domainFromPrice}} в год",
+    "ko": "+ 선택한 도메인 비용 (연 {{domainFromPrice}}부터)"
+  },
+  "landing_pricing_domain_extra_yearly": {
+    "en": "+ your chosen domain: its first year is free if it's {{freeDomainMaxPrice}} a year or less",
+    "vi": "+ tên miền bạn chọn: năm đầu miễn phí nếu giá từ {{freeDomainMaxPrice}} một năm trở xuống",
+    "zh": "+ 你选择的域名：年费不超过 {{freeDomainMaxPrice}} 的话，第一年免费",
+    "ja": "+ お好きなドメイン：年 {{freeDomainMaxPrice}} 以下なら初年度無料",
+    "ru": "+ выбранный домен: первый год бесплатно, если он стоит не больше {{freeDomainMaxPrice}} в год",
+    "ko": "+ 선택한 도메인: 연 {{freeDomainMaxPrice}} 이하라면 첫해 무료"
+  },
+  "landing_pricing_plan_code_name": {
+    "en": "Just the code",
+    "vi": "Chỉ mã nguồn",
+    "zh": "仅源代码",
+    "ja": "コードのみ",
+    "ru": "Только код",
+    "ko": "코드만"
+  },
+  "landing_pricing_plan_code_tagline": {
+    "en": "Take your site's code and run it yourself.",
+    "vi": "Nhận mã nguồn website và tự vận hành.",
+    "zh": "拿走网站代码，自己运行。",
+    "ja": "サイトのコードを受け取り、ご自身で運用。",
+    "ru": "Заберите код сайта и запускайте его сами.",
+    "ko": "사이트 코드를 받아 직접 운영해요."
+  },
+  "landing_pricing_plan_monthly_name": {
+    "en": "Monthly",
+    "vi": "Theo tháng",
+    "zh": "按月",
+    "ja": "月額プラン",
+    "ru": "Помесячно",
+    "ko": "월간"
+  },
+  "landing_pricing_plan_monthly_tagline": {
+    "en": "We put your site online and keep it running.",
+    "vi": "Chúng tôi đưa website lên mạng và giữ nó luôn hoạt động.",
+    "zh": "我们帮你上线网站，并保持运行。",
+    "ja": "サイトの公開から運用まで私たちが担当。",
+    "ru": "Мы запускаем ваш сайт и следим, чтобы он работал.",
+    "ko": "사이트를 온라인에 올리고 계속 운영해 드려요."
+  },
+  "landing_pricing_plan_yearly_name": {
+    "en": "Yearly",
+    "vi": "Theo năm",
+    "zh": "按年",
+    "ja": "年額プラン",
+    "ru": "На год",
+    "ko": "연간"
+  },
+  "landing_pricing_plan_yearly_tagline": {
+    "en": "Everything in Monthly, billed once a year for less.",
+    "vi": "Mọi thứ như gói tháng, thanh toán mỗi năm một lần với giá rẻ hơn.",
+    "zh": "包含按月方案的全部内容，一年付一次，价格更省。",
+    "ja": "月額プランと同じ内容を、年 1 回のお支払いでよりお得に。",
+    "ru": "Всё то же, что помесячно, но с оплатой раз в год и дешевле.",
+    "ko": "월간과 똑같은 혜택을, 1년에 한 번 결제로 더 저렴하게."
+  },
+  "landing_pricing_feature_download": {
+    "en": "Download your site's full source code",
+    "vi": "Tải về toàn bộ mã nguồn website",
+    "zh": "下载网站的完整源代码",
+    "ja": "サイトのソースコードをすべてダウンロード",
+    "ru": "Скачайте весь исходный код сайта",
+    "ko": "사이트 전체 소스 코드 다운로드"
+  },
+  "landing_pricing_feature_ai_month": {
+    "en": "Changes with the AI assistant for 1 month",
+    "vi": "Chỉnh sửa cùng trợ lý AI trong 1 tháng",
+    "zh": "1 个月内可让 AI 助手修改网站",
+    "ja": "AI アシスタントによる修正が 1 か月可能",
+    "ru": "Месяц правок с ИИ-ассистентом",
+    "ko": "1개월 동안 AI 어시스턴트로 수정"
+  },
+  "landing_pricing_feature_self_host": {
+    "en": "You register the domain and host the site yourself",
+    "vi": "Bạn tự đăng ký tên miền và tự lo hosting",
+    "zh": "域名注册和网站托管由你自己负责",
+    "ja": "ドメイン取得とホスティングはご自身で",
+    "ru": "Домен и хостинг вы оформляете сами",
+    "ko": "도메인 등록과 호스팅은 직접 해요"
+  },
+  "landing_pricing_feature_hosting": {
+    "en": "Hosting and deployment taken care of",
+    "vi": "Lo trọn hosting và triển khai",
+    "zh": "托管和部署都交给我们",
+    "ja": "ホスティングとデプロイはお任せ",
+    "ru": "Хостинг и развёртывание берём на себя",
+    "ko": "호스팅과 배포는 저희가 맡아요"
+  },
+  "landing_pricing_feature_domain_help": {
+    "en": "We register your domain for you, or use the one you already own",
+    "vi": "Chúng tôi đăng ký tên miền giúp bạn, hoặc dùng tên miền bạn đã có",
+    "zh": "我们帮你注册域名，也可以用你已有的域名",
+    "ja": "ドメインの取得を代行。お持ちのドメインも使えます",
+    "ru": "Зарегистрируем домен за вас или подключим ваш собственный",
+    "ko": "도메인 등록을 대신해 드리고, 이미 가진 도메인도 쓸 수 있어요"
+  },
+  "landing_pricing_feature_ai_always": {
+    "en": "AI assistant 24/7: come back and change your site any time",
+    "vi": "Trợ lý AI 24/7: quay lại chỉnh sửa website bất cứ lúc nào",
+    "zh": "AI 助手全天候在线：随时回来修改网站",
+    "ja": "AI アシスタントが 24 時間対応。いつでもサイトを変更",
+    "ru": "ИИ-ассистент 24/7: меняйте сайт когда угодно",
+    "ko": "AI 어시스턴트 24시간: 언제든 돌아와 사이트를 바꿀 수 있어요"
+  },
+  "landing_pricing_feature_everything_monthly": {
+    "en": "Everything in Monthly",
+    "vi": "Mọi thứ trong gói tháng",
+    "zh": "按月方案的全部内容",
+    "ja": "月額プランのすべて",
+    "ru": "Всё, что есть в помесячном",
+    "ko": "월간의 모든 혜택"
+  },
+  "landing_pricing_feature_free_domain": {
+    "en": "Your domain free for its first year (up to {{freeDomainMaxPrice}})",
+    "vi": "Miễn phí năm đầu tên miền (tới {{freeDomainMaxPrice}})",
+    "zh": "域名第一年免费（{{freeDomainMaxPrice}} 以内）",
+    "ja": "ドメイン初年度無料（{{freeDomainMaxPrice}} まで）",
+    "ru": "Первый год домена бесплатно (до {{freeDomainMaxPrice}})",
+    "ko": "도메인 첫해 무료 ({{freeDomainMaxPrice}}까지)"
+  },
+  "landing_pricing_full": {
+    "en": "See full pricing",
+    "vi": "Xem bảng giá đầy đủ",
+    "zh": "查看完整价格",
+    "ja": "料金の詳細を見る",
+    "ru": "Все подробности о ценах",
+    "ko": "전체 요금 보기"
+  },
   "landing_faq_title": {
     "en": "Things people ask",
     "vi": "Câu hỏi thường gặp",
@@ -873,6 +1081,14 @@ const STRINGS: Record<string, Record<string, string>> = {
     "ru": "© {{year}} {{appName}}. Для тех, кто делает, а не кодит.",
     "ko": "© {{year}} {{appName}}. 코더가 아닌, 실행하는 사람들을 위해."
   },
+  "landing_footer_contact": {
+    "en": "Contact us",
+    "vi": "Liên hệ",
+    "zh": "联系我们",
+    "ja": "お問い合わせ",
+    "ru": "Связаться с нами",
+    "ko": "문의하기"
+  },
   "landing_hero_eyebrow": {
     "en": "The done-for-you website builder",
     "vi": "Dịch vụ làm website trọn gói",
@@ -907,7 +1123,7 @@ const STRINGS: Record<string, Record<string, string>> = {
   },
   "landing_hero_title_build": {
     "en": "We build.",
-    "vi": "Chúng tôi xây.",
+    "vi": "Chúng tôi thực hiện.",
     "zh": "我们搭建，",
     "ja": "私たちが作る。",
     "ru": "Мы строим.",
@@ -915,7 +1131,7 @@ const STRINGS: Record<string, Record<string, string>> = {
   },
   "landing_hero_title_lead": {
     "en": "You picture.",
-    "vi": "Bạn hình dung.",
+    "vi": "Ý tưởng của bạn.",
     "zh": "你描绘，",
     "ja": "思い描く。",
     "ru": "Вы задумали.",
@@ -923,7 +1139,7 @@ const STRINGS: Record<string, Record<string, string>> = {
   },
   "landing_hero_title_rest": {
     "en": "You own.",
-    "vi": "Bạn sở hữu.",
+    "vi": "Bạn làm chủ hoàn toàn.",
     "zh": "你拥有。",
     "ja": "あなたのものに。",
     "ru": "Всё — ваше.",

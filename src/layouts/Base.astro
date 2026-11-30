@@ -5,10 +5,16 @@ import latinFontUrl from '@fontsource-variable/commissioner/files/commissioner-l
 import latinExtFontUrl from '@fontsource-variable/commissioner/files/commissioner-latin-ext-wght-normal.woff2?url'
 import vietnameseFontUrl from '@fontsource-variable/commissioner/files/commissioner-vietnamese-wght-normal.woff2?url'
 import cyrillicFontUrl from '@fontsource-variable/commissioner/files/commissioner-cyrillic-wght-normal.woff2?url'
+import epilogueLatinFontUrl from '@fontsource-variable/epilogue/files/epilogue-latin-wght-normal.woff2?url'
+import epilogueLatinExtFontUrl from '@fontsource-variable/epilogue/files/epilogue-latin-ext-wght-normal.woff2?url'
+import epilogueVietnameseFontUrl from '@fontsource-variable/epilogue/files/epilogue-vietnamese-wght-normal.woff2?url'
+import manropeLatinFontUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url'
+import manropeLatinExtFontUrl from '@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2?url'
+import manropeVietnameseFontUrl from '@fontsource-variable/manrope/files/manrope-vietnamese-wght-normal.woff2?url'
 
 import { getLanguagePath, getPageMeta, getStructuredData } from 'src/utils/seo'
 import { APP_START_URL } from 'src/utils/appUrls'
-import { LANGUAGES, DEFAULT_LANGUAGE, SIGNED_IN_COOKIE, type LanguageCode } from 'src/utils/constants'
+import { LANGUAGES, DEFAULT_LANGUAGE, LANGUAGE_CHOICE_STORAGE_KEY, SIGNED_IN_COOKIE, VIETNAM_TIME_ZONES, type LanguageCode } from 'src/utils/constants'
 
 // Intentions: the page shell, with everything search engines and link previews read: the language, title and
 // description, the canonical address, the other language versions (hreflang), the preview image and the
@@ -29,9 +35,13 @@ const structuredData = getStructuredData(lang, site)
 // The font files this language's text needs, fetched right away instead of after the styles are read, so the
 // text shows in its real font sooner and doesn't jump when the font swaps in. Latin is always needed (the
 // brand name, the example sites); Chinese, Japanese and Korean use the system font, so they need nothing more.
+// Vietnamese is set in Epilogue, with Manrope headings, rather than Commissioner (styles/global.css, --brand-font).
 const PRELOAD_FONTS: Record<LanguageCode, string[]> = {
   en: [latinFontUrl],
-  vi: [latinFontUrl, latinExtFontUrl, vietnameseFontUrl],
+  vi: [
+    epilogueLatinFontUrl, epilogueLatinExtFontUrl, epilogueVietnameseFontUrl,
+    manropeLatinFontUrl, manropeLatinExtFontUrl, manropeVietnameseFontUrl,
+  ],
   ko: [latinFontUrl],
   zh: [latinFontUrl],
   ja: [latinFontUrl],
@@ -51,6 +61,19 @@ const PRELOAD_FONTS: Record<LanguageCode, string[]> = {
     <script is:inline define:vars={{ appStartUrl: APP_START_URL, signedInCookie: SIGNED_IN_COOKIE }}>
       if (document.cookie.split('; ').includes(`${signedInCookie}=1`)) location.replace(appStartUrl)
     </script>
+    <!-- A first visit to the English page from Vietnam (going by the device's time zone) moves on to the Vietnamese
+         one, before anything is drawn. Not once a language has been picked from the menu (that choice is stored), and
+         never on the other languages' pages, so a link to one is always honoured. Search engines' crawlers don't run
+         on Vietnam time, so they still see each version where it is. -->
+    {lang === DEFAULT_LANGUAGE && !noindex && (
+      <script is:inline define:vars={{ choiceKey: LANGUAGE_CHOICE_STORAGE_KEY, vietnamTimeZones: VIETNAM_TIME_ZONES, vietnamesePath: getLanguagePath('vi') }}>
+        try {
+          if (!localStorage.getItem(choiceKey) && vietnamTimeZones.includes(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+            location.replace(vietnamesePath + location.search + location.hash)
+          }
+        } catch (error) {}
+      </script>
+    )}
     <meta name="theme-color" content="#C9F56A" />
     <title>{title}</title>
     <meta name="description" content={description} />

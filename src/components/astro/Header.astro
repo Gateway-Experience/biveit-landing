@@ -12,8 +12,8 @@ import { APP_START_URL } from 'src/utils/appUrls'
 import { APP_NAME, LANGUAGES, type LanguageCode } from 'src/utils/constants'
 import { getLanguagePath } from 'src/utils/seo'
 
-// Intentions: the landing page's top bar (the app's PublicLayout has a matching one): the logo, a language menu and the start
-// button, on the brand lime. The language menu is plain links to each language's page inside a <details>, so
+// Intentions: the landing page's top bar (the app's PublicLayout has a matching one): the logo, a Pricing link (to
+// the page's own pricing section), a language menu and the start button, on the brand lime. The language menu is plain links to each language's page inside a <details>, so
 // it opens without JavaScript and search engines can follow it to every version.
 interface Props {
   lang: LanguageCode
@@ -31,9 +31,14 @@ const CurrentFlag = FLAGS[lang]
       <!-- WebP at 2× their shown size (sharp on retina, a fraction of the PNG's weight), loaded first: they're at
            the very top of every page. -->
       <Image src={logo} height={72} format="webp" quality={90} alt="" loading="eager" fetchpriority="high" class="h-9 w-auto" />
-      <Image src={wordmark} height={48} format="webp" quality={90} alt="" loading="eager" fetchpriority="high" class="h-6 w-auto" />
+      <!-- The wordmark only from sm up: on phones the Pricing link, language menu and start button need the room, and
+           the V mark alone still says whose page it is (the link's aria-label names it). -->
+      <Image src={wordmark} height={48} format="webp" quality={90} alt="" loading="eager" fetchpriority="high" class="h-6 w-auto max-sm:hidden" />
     </a>
     <div class="flex items-center gap-1 sm:gap-2">
+      <a href={`${getLanguagePath(lang)}#pricing`} class="rounded-md px-2 py-1.5 text-sm font-semibold whitespace-nowrap hover:bg-foreground/5">
+        {translate(lang, 'pricing_nav')}
+      </a>
       <details data-component="language-menu" class="group relative">
         <summary class="flex cursor-pointer list-none items-center gap-2 rounded-md px-2 py-1.5 text-sm font-semibold hover:bg-foreground/5 [&::-webkit-details-marker]:hidden">
           <CurrentFlag className="h-3 w-4.5 rounded-[2px] shadow-xs" />
@@ -69,6 +74,18 @@ const CurrentFlag = FLAGS[lang]
 </header>
 
 <script>
+  import { LANGUAGE_CHOICE_STORAGE_KEY } from 'src/utils/constants'
+
+  // A language picked from the menu is remembered, so the first-visit guess by location (layouts/Base.astro) never
+  // overrides it. Best effort: with storage blocked, the guess just applies again next time.
+  document.querySelectorAll<HTMLAnchorElement>('[data-component="language-menu"] [data-languagecode]').forEach(link => {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem(LANGUAGE_CHOICE_STORAGE_KEY, link.dataset.languagecode || '')
+      } catch {}
+    })
+  })
+
   // Close the language menu when clicking anywhere outside it (a <details> only closes from its own summary).
   document.addEventListener('click', event => {
     document.querySelectorAll<HTMLDetailsElement>('[data-component="language-menu"][open]').forEach(menu => {
